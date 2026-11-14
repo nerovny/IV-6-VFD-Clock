@@ -14,10 +14,11 @@
 #include "stm32f1xx_hal_tim.h"
 #include "clock_pins.h"
 #include "clock_bcd.h" 
-#include "ds1302.h"
 #include "delay.h"
 #include "buzzer.h"
 #include "encoder.h"
+#include "pcf8563.h"
+#include "stm32_sw_i2c.h"
 
 const char* DaysName[] = {0, "MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"};
 
@@ -57,6 +58,10 @@ Encoder_t Encoder = {
 void SystemClock_Config(void);
 void _Error_Handler(const char* file, int line);
 
+// SW I2C functions wrappers
+int32_t i2c_read(void *handle, uint8_t address, uint8_t reg, uint8_t *buffer, uint16_t size);
+int32_t i2c_write(void *handle, uint8_t address, uint8_t reg, const uint8_t *buffer, uint16_t size);
+
 int main(void) {
 	HAL_Init();
 	SystemClock_Config();
@@ -65,30 +70,9 @@ int main(void) {
 	DelayUS_Init();
 	HAL_Delay(10);
 
-	/*
-	DS1302_HandelTypeDef rtc = {
-        .CE_Pin = {RTC_PORT, RTC_PIN_RESET},
-        .IO_Pin = {RTC_PORT, RTC_PIN_DATA},
-		.SCLK_Pin = {RTC_PORT, RTC_PIN_CLK}
-    };
-	*/
-
-	// ONLY FOR TESTING PURPOSES // Set the initial date and time
-    DS1302_TimeRecord datetime = {
-        .sec = 0,
-        .min = 2,
-        .hour = {.hour=14, .meridiem=NONE}, // Set meridiem to NONE if using 24 hrs clock
-        .date = 22,
-        .month = 8,
-        .year = 24,
-        .day = TUE
-    };
-
 	Encoder_Init(&Encoder);
 
 	RTCPins_Init();
-	//ds1302_init(&rtc);
-	//ds1302_setDateTime(&rtc, datetime);
 	//BuzzerStartDuration(400, 10, 100);
 	DigitLEDSet(true);
 	DigitBCDStartupRoll();
@@ -197,6 +181,7 @@ int main(void) {
 				if (BUTTON_STATE == BUTTON_PRESSED) {
 					BUTTON_STATE = BUTTON_IDLE;
 					STATE = CLOCK_STATE_NORMAL;
+					/*
 					datetime = {
         				.sec = ClockSetSecond,
         				.min = ClockSetMinute,
@@ -205,7 +190,8 @@ int main(void) {
         				.month = 8,
         				.year = 24,
         				.day = TUE
-    				};
+						};
+					*/
 					//ds1302_setDateTime(&rtc, datetime);
 					break;
 				}

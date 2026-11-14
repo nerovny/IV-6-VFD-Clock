@@ -7,7 +7,6 @@
 #include "stm32f1xx_hal_gpio.h"
 
 // VFD board pins
-//
 #define DIGIT_BCD_PORT			GPIOA
 #define	DIGIT_BCD_PIN_A			GPIO_PIN_0 //A0
 #define	DIGIT_BCD_PIN_B			GPIO_PIN_1 //A1
@@ -21,11 +20,16 @@
 
 
 // PCF8563 RTC pins
-// 
 #define RTC_PORT                GPIOB
-#define RTC_PIN_RESET           GPIO_PIN_18
-#define RTC_PIN_DATA            GPIO_PIN_19
+#define RTC_PIN_RESET           GPIO_PIN_0
+#define RTC_PIN_DATA            GPIO_PIN_1
 #define RTC_PIN_CLK             GPIO_PIN_10
+
+// Software I2C pins definitions
+#define SW_I2C_SDA_GPIO_Port    RTC_PORT
+#define SW_I2C_SDA_Pin          RTC_PIN_DATA
+#define SW_I2C_SCL_GPIO_Port    RTC_PORT
+#define SW_I2C_SCL_Pin          RTC_PIN_CLK
 
 // Rotary encoder pins on the TIM1
 #define ENCODER_PORT            GPIOB       // TODO: GPIOA
