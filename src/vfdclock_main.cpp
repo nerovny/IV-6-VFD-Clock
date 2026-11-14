@@ -20,7 +20,8 @@
 #include "pcf8563.h"
 #include "stm32_sw_i2c.h"
 
-const char* DaysName[] = {0, "MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"};
+struct tm rtc;
+pcf8563_t pcf;
 
 typedef enum {
 	CLOCK_STATE_NORMAL, //Default
@@ -55,12 +56,14 @@ Encoder_t Encoder = {
 	GPIO_PIN_BTN : ENCODER_PIN_BTN
 	};
 
+soft_i2c_t i2c1 = {
+    .scl_port = SW_I2C_SCL_GPIO_Port, .scl_pin = SW_I2C_SCL_Pin,
+    .sda_port = SW_I2C_SCL_GPIO_Port, .sda_pin = SW_I2C_SDA_Pin,
+    .delay    = 20,
+	};
+
 void SystemClock_Config(void);
 void _Error_Handler(const char* file, int line);
-
-// SW I2C functions wrappers
-int32_t i2c_read(void *handle, uint8_t address, uint8_t reg, uint8_t *buffer, uint16_t size);
-int32_t i2c_write(void *handle, uint8_t address, uint8_t reg, const uint8_t *buffer, uint16_t size);
 
 int main(void) {
 	HAL_Init();
@@ -73,6 +76,12 @@ int main(void) {
 	Encoder_Init(&Encoder);
 
 	RTCPins_Init();
+
+	//Add pointers to the SW I2C functions
+	pcf.read = &i2c_read;
+	pcf.write = &i2c_write;
+	pcf.handle = &i2c1;
+
 	//BuzzerStartDuration(400, 10, 100);
 	DigitLEDSet(true);
 	DigitBCDStartupRoll();
