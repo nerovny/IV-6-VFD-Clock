@@ -6,19 +6,16 @@
 #define     INT_TO_BCD_8BIT(val)    ((uint8_t)(((val / 10) << 4) | (val % 10)))
 
 // Global VFD signals propagation delay, us
-#define		DIGIT_DELAY_US			50
+#define		DIGIT_DELAY_US			20
 
 // Sturtup counter delay, ms
-#define 	DIGIT_STARTUP_DELAY		10
+#define 	DIGIT_STARTUP_DELAY		20
 
 // Reset the position and move the "cursor" before the first digit.
 void DigitBCDReset(void);
 
 // Move the "cursor" before the first digit without the resetting
 void DigitBCDEOL(int current_pos);
-
-// Output 0's to all the digits.
-void DigitBCDZero(void);
 
 // Output the 6 digits:     HI:MD:LO
 void DigitBCDPrint(unsigned int num_high, unsigned int num_middle, unsigned int num_low);
@@ -28,3 +25,9 @@ void DigitBCDPrintByte(uint8_t bcd_byte);
 
 // Do the funny 1..99 startup counter
 void DigitBCDStartupRoll(void);
+
+// Set the LEDs (true or false)
+void DigitLEDSet(bool led_state);
+
+// Toggle the current state of the LEDs
+void DigitLEDToggle(void);

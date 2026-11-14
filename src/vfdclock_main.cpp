@@ -34,7 +34,7 @@ typedef enum {
 	BUTTON_PRESSED
 } Button_State_t;
 
-Clock_State_t STATE = CLOCK_STATE_NORMAL;
+Clock_State_t STATE = CLOCK_STATE_ENCODER_TEST;
 Button_State_t BUTTON_STATE = BUTTON_IDLE;
 
 uint8_t ClockTestCounter = 0;
@@ -62,13 +62,16 @@ int main(void) {
 	SystemClock_Config();
 	DigitPins_Init();
 	BuzzerInit();
+	DelayUS_Init();
 	HAL_Delay(10);
 
+	/*
 	DS1302_HandelTypeDef rtc = {
         .CE_Pin = {RTC_PORT, RTC_PIN_RESET},
         .IO_Pin = {RTC_PORT, RTC_PIN_DATA},
 		.SCLK_Pin = {RTC_PORT, RTC_PIN_CLK}
     };
+	*/
 
 	// ONLY FOR TESTING PURPOSES // Set the initial date and time
     DS1302_TimeRecord datetime = {
@@ -84,12 +87,14 @@ int main(void) {
 	Encoder_Init(&Encoder);
 
 	RTCPins_Init();
-	ds1302_init(&rtc);
+	//ds1302_init(&rtc);
 	//ds1302_setDateTime(&rtc, datetime);
-	BuzzerStartDuration(1100, 50, 100);
+	//BuzzerStartDuration(400, 10, 100);
+	DigitLEDSet(true);
 	DigitBCDStartupRoll();
+	DigitLEDSet(false);
 	DigitBCDReset();
-	BuzzerStartDuration(1700, 50, 200);
+	//BuzzerStartDuration(600, 10, 100);
 
 	//force the initial button state
 	BUTTON_STATE = BUTTON_IDLE;
@@ -98,12 +103,13 @@ int main(void) {
 		BuzzerUpdate();
 
 		switch (STATE) {
+			/*
 			case CLOCK_STATE_NORMAL: {
 				DS1302_TimeRecord now = ds1302_getDateTime(&rtc);
 				if (now.sec != datetime.sec) {
 					datetime = ds1302_getDateTime(&rtc);
 					DigitBCDPrint(datetime.hour.hour, datetime.min, datetime.sec);
-					HAL_GPIO_TogglePin(DIGIT_BCD_PORT, DIGIT_BCD_PIN_COLON);
+					DigitLEDToggle();
 				}
 				if (BUTTON_STATE == BUTTON_PRESSED) {
 					BUTTON_STATE = BUTTON_IDLE;
@@ -116,6 +122,7 @@ int main(void) {
 				}
 				break;
 			}
+			*/
 			case CLOCK_STATE_ENCODER_TEST: {
 				Encoder_Rotation_t Rotation;
 				Rotation = Encoder_Get(&Encoder);
@@ -199,7 +206,7 @@ int main(void) {
         				.year = 24,
         				.day = TUE
     				};
-					ds1302_setDateTime(&rtc, datetime);
+					//ds1302_setDateTime(&rtc, datetime);
 					break;
 				}
 				break;

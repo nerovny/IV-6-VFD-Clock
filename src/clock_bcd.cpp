@@ -35,17 +35,6 @@ void DigitBCDEOL(int current_pos) {
 	}
 }
 
-void DigitBCDZero(void) {
-	for (int i = 1; i <= 6; i++) {
-			GPIOA->BSRR = DIGIT_BCD_PIN_CLK;
-			Delay_us(DIGIT_DELAY_US);
-			GPIOA->BRR = DIGIT_BYTE_CLEAN;
-			Delay_us(DIGIT_DELAY_US*2);
-			GPIOA->BRR = DIGIT_BCD_PIN_CLK;
-			Delay_us(DIGIT_DELAY_US);
-		}
-}
-
 void DigitBCDPrint(unsigned int num_high, unsigned int num_middle, unsigned int num_low) {
 	uint8_t high_byte;
 	uint8_t mid_byte;
@@ -68,11 +57,14 @@ void DigitBCDPrint(unsigned int num_high, unsigned int num_middle, unsigned int 
 		} else low_byte = 0xFF;
 
 		DIGIT_PWM_PORT->BRR = DIGIT_PWM_PIN;
-		Delay_us(DIGIT_DELAY_US*20);
+		Delay_us(DIGIT_DELAY_US*10);
 		DIGIT_PWM_PORT->BSRR = DIGIT_PWM_PIN;
-		DigitBCDPrintByte(low_byte);
-		DigitBCDPrintByte(mid_byte);
+
+		/* LEFT-TO-RIGHT */
 		DigitBCDPrintByte(high_byte);
+		DigitBCDPrintByte(mid_byte);
+		DigitBCDPrintByte(low_byte);
+
 		DigitBCDEOL(6);
 	}
 }
@@ -82,7 +74,7 @@ void DigitBCDPrintByte(uint8_t bcd_byte) {
 	Delay_us(DIGIT_DELAY_US);
 	GPIOA->BRR = DIGIT_BYTE_CLEAN;
 	Delay_us(DIGIT_DELAY_US);
-	GPIOA->BSRR = bcd_byte & 0x0F; //extract lower nibble by the 0x00001111 mask
+	GPIOA->BSRR = (bcd_byte >> 4) & 0x0F; //extract higher nibble
 	Delay_us(DIGIT_DELAY_US);
 	GPIOA->BRR = DIGIT_BCD_PIN_CLK;
 	Delay_us(DIGIT_DELAY_US);
@@ -90,7 +82,7 @@ void DigitBCDPrintByte(uint8_t bcd_byte) {
 	Delay_us(DIGIT_DELAY_US);
 	GPIOA->BRR = DIGIT_BYTE_CLEAN;
 	Delay_us(DIGIT_DELAY_US);
-	GPIOA->BSRR = (bcd_byte >> 4) & 0x0F; //extract higher nibble
+	GPIOA->BSRR = bcd_byte & 0x0F; //extract lower nibble by the 0x00001111 mask
 	Delay_us(DIGIT_DELAY_US);
 	GPIOA->BRR = DIGIT_BCD_PIN_CLK;
 	Delay_us(DIGIT_DELAY_US);
@@ -104,4 +96,16 @@ void DigitBCDStartupRoll(void) {
 		DigitBCDPrint(i, i, i);
 		HAL_Delay(DIGIT_STARTUP_DELAY);
 	}
+}
+
+void DigitLEDSet(bool led_state) {
+	if (led_state) {
+		HAL_GPIO_WritePin(DIGIT_BCD_PORT, DIGIT_BCD_PIN_COLON, GPIO_PIN_SET);
+	} else {
+		HAL_GPIO_WritePin(DIGIT_BCD_PORT, DIGIT_BCD_PIN_COLON, GPIO_PIN_RESET);
+	}
+}
+
+void DigitLEDToggle(void) {
+	HAL_GPIO_TogglePin(DIGIT_BCD_PORT, DIGIT_BCD_PIN_COLON);
 }

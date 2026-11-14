@@ -13,18 +13,18 @@
 #define	DIGIT_BCD_PIN_B			GPIO_PIN_1 //A1
 #define	DIGIT_BCD_PIN_C			GPIO_PIN_2 //A2
 #define	DIGIT_BCD_PIN_D			GPIO_PIN_3 //A3
-#define	DIGIT_BCD_PIN_CLK		GPIO_PIN_4 //A4
+#define	DIGIT_BCD_PIN_CLK		GPIO_PIN_7 //A7
 #define	DIGIT_BCD_PIN_COLON		GPIO_PIN_5 //A5
 #define DIGIT_BCD_PIN_RESET		GPIO_PIN_6 //A6
 #define DIGIT_PWM_PORT			GPIOB
 #define DIGIT_PWM_PIN			GPIO_PIN_9 // TIM4 CH4
 
 
-// DS1302 module pins
+// PCF8563 RTC pins
 // 
 #define RTC_PORT                GPIOB
-#define RTC_PIN_RESET           GPIO_PIN_0
-#define RTC_PIN_DATA            GPIO_PIN_1
+#define RTC_PIN_RESET           GPIO_PIN_18
+#define RTC_PIN_DATA            GPIO_PIN_19
 #define RTC_PIN_CLK             GPIO_PIN_10
 
 // Rotary encoder pins on the TIM1
@@ -36,6 +36,10 @@
 // Buzzer pin on the TIM4 CH3
 #define BUZZER_PORT             GPIOA       // TODO: GPIOB
 #define BUZZER_PIN              GPIO_PIN_8  // GPIO_PIN_8
+
+// Mode button pin
+#define MODE_PORT               GPIOB
+#define MODE_PIN                GPIO_PIN_15
 
 void DigitPins_Init(void);
 void RTCPins_Init(void);

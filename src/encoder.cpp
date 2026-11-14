@@ -33,11 +33,11 @@ void Encoder_Init(Encoder_t* data) {
 }
 
 Encoder_Rotation_t Encoder_Get(Encoder_t* data) {
-    if (data->RE_Count < 0) {
+    if (data->RE_Count > 0) {
         data->Rotation = Encoder_Rotate_Decrement;
         data->RE_Count = 0;
         return Encoder_Rotate_Decrement;
-    } else if (data->RE_Count > 0) {
+    } else if (data->RE_Count < 0) {
         data->Rotation = Encoder_Rotate_Increment;
         data->RE_Count = 0;
         return Encoder_Rotate_Increment;
