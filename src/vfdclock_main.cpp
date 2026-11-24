@@ -20,7 +20,8 @@
 #include "pcf8563.h"
 #include "stm32_sw_i2c.h"
 
-struct tm rtc;
+struct tm rtc_stored;
+struct tm rtc_current;
 pcf8563_t pcf;
 
 typedef enum {
@@ -36,7 +37,7 @@ typedef enum {
 	BUTTON_PRESSED
 } Button_State_t;
 
-Clock_State_t STATE = CLOCK_STATE_ENCODER_TEST;
+Clock_State_t STATE = CLOCK_STATE_NORMAL;
 Button_State_t BUTTON_STATE = BUTTON_IDLE;
 
 uint8_t ClockTestCounter = 0;
@@ -59,7 +60,7 @@ Encoder_t Encoder = {
 soft_i2c_t i2c1 = {
     .scl_port = SW_I2C_SCL_GPIO_Port, .scl_pin = SW_I2C_SCL_Pin,
     .sda_port = SW_I2C_SCL_GPIO_Port, .sda_pin = SW_I2C_SDA_Pin,
-    .delay    = 20,
+    .delay    = 5,
 	};
 
 void SystemClock_Config(void);
@@ -82,6 +83,8 @@ int main(void) {
 	pcf.write = &i2c_write;
 	pcf.handle = &i2c1;
 
+	pcf8563_init(&pcf);
+
 	//BuzzerStartDuration(400, 10, 100);
 	DigitLEDSet(true);
 	DigitBCDStartupRoll();
@@ -96,26 +99,25 @@ int main(void) {
 		BuzzerUpdate();
 
 		switch (STATE) {
-			/*
+			
 			case CLOCK_STATE_NORMAL: {
-				DS1302_TimeRecord now = ds1302_getDateTime(&rtc);
-				if (now.sec != datetime.sec) {
-					datetime = ds1302_getDateTime(&rtc);
-					DigitBCDPrint(datetime.hour.hour, datetime.min, datetime.sec);
-					DigitLEDToggle();
+				pcf8563_read(&pcf, &rtc_stored);
+				DigitLEDSet(true);
+				if (rtc_stored.tm_sec != rtc_current.tm_sec) {
+					rtc_current = rtc_stored;
+					DigitBCDPrint(rtc_current.tm_hour, rtc_current.tm_min, rtc_current.tm_sec);
 				}
 				if (BUTTON_STATE == BUTTON_PRESSED) {
 					BUTTON_STATE = BUTTON_IDLE;
 					STATE = CLOCK_STATE_SET_HOUR;
-					datetime = ds1302_getDateTime(&rtc);
-					ClockSetHour = datetime.hour.hour;
-					ClockSetMinute = datetime.min;
-					ClockSetSecond = datetime.sec;
+					rtc_current = rtc_stored;
+					ClockSetHour = rtc_current.tm_hour;
+					ClockSetMinute = rtc_current.tm_min;
+					ClockSetSecond = rtc_current.tm_sec;
 					break;
 				}
 				break;
 			}
-			*/
 			case CLOCK_STATE_ENCODER_TEST: {
 				Encoder_Rotation_t Rotation;
 				Rotation = Encoder_Get(&Encoder);
@@ -132,6 +134,7 @@ int main(void) {
 				break;
 			}
 			case CLOCK_STATE_SET_HOUR: {
+				DigitLEDSet(false);
 				Encoder_Rotation_t Rotation;
 				Rotation = Encoder_Get(&Encoder);
 				if (Rotation == Encoder_Rotate_Increment) {
@@ -190,18 +193,10 @@ int main(void) {
 				if (BUTTON_STATE == BUTTON_PRESSED) {
 					BUTTON_STATE = BUTTON_IDLE;
 					STATE = CLOCK_STATE_NORMAL;
-					/*
-					datetime = {
-        				.sec = ClockSetSecond,
-        				.min = ClockSetMinute,
-        				.hour = {.hour=ClockSetHour, .meridiem=NONE}, // Set meridiem to NONE if using 24 hrs clock
-        				.date = 22,
-        				.month = 8,
-        				.year = 24,
-        				.day = TUE
-						};
-					*/
-					//ds1302_setDateTime(&rtc, datetime);
+					rtc_current.tm_sec = ClockSetSecond;
+					rtc_current.tm_min = ClockSetMinute;
+					rtc_current.tm_hour = ClockSetHour;
+					pcf8563_write(&pcf, &rtc_current);
 					break;
 				}
 				break;

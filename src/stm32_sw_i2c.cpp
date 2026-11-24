@@ -3,8 +3,12 @@
 #include "stm32f1xx_hal_gpio.h"
 #include "stm32_sw_i2c.h"
 
-static inline void i2c_delay(soft_i2c_t *h) {
+static inline void i2c_delay_nop(soft_i2c_t *h) {
     for (volatile uint32_t i = 0; i < h->delay; i++) { __NOP(); }
+}
+
+static inline void i2c_delay_us(soft_i2c_t *h) {
+    Delay_us(h->delay);
 }
 
 static inline void scl_h(soft_i2c_t *h) { HAL_GPIO_WritePin(h->scl_port, h->scl_pin, GPIO_PIN_SET);   }
@@ -15,32 +19,32 @@ static inline uint8_t sda_r(soft_i2c_t *h) { return HAL_GPIO_ReadPin(h->sda_port
 
 /* START: SDA падает при высоком SCL */
 static void i2c_start(soft_i2c_t *h) {
-    sda_h(h); scl_h(h); i2c_delay(h);
-    sda_l(h); i2c_delay(h);
-    scl_l(h); i2c_delay(h);
+    sda_h(h); scl_h(h); i2c_delay_us(h);
+    sda_l(h); i2c_delay_us(h);
+    scl_l(h); i2c_delay_us(h);
 }
 
 /* STOP: SDA растёт при высоком SCL */
 static void i2c_stop(soft_i2c_t *h) {
-    scl_l(h); sda_l(h); i2c_delay(h);
-    scl_h(h); i2c_delay(h);
-    sda_h(h); i2c_delay(h);
+    scl_l(h); sda_l(h); i2c_delay_us(h);
+    scl_h(h); i2c_delay_us(h);
+    sda_h(h); i2c_delay_us(h);
 }
 
 /* Запись байта, возвращает 0 при ACK, -1 при NACK */
 static int i2c_write_byte(soft_i2c_t *h, uint8_t b) {
     for (int i = 0; i < 8; i++) {
         if (b & 0x80) sda_h(h); else sda_l(h);
-        i2c_delay(h);
-        scl_h(h); i2c_delay(h);
-        scl_l(h); i2c_delay(h);
+        i2c_delay_us(h);
+        scl_h(h); i2c_delay_us(h);
+        scl_l(h); i2c_delay_us(h);
         b <<= 1;
     }
     sda_h(h);                     /* отпускаем SDA для ACK */
-    i2c_delay(h);
-    scl_h(h); i2c_delay(h);
+    i2c_delay_us(h);
+    scl_h(h); i2c_delay_us(h);
     int ack = sda_r(h) ? -1 : 0;  /* ACK = низкий уровень */
-    scl_l(h); i2c_delay(h);
+    scl_l(h); i2c_delay_us(h);
     return ack;
 }
 
@@ -49,15 +53,15 @@ static uint8_t i2c_read_byte(soft_i2c_t *h, int ack) {
     uint8_t b = 0;
     sda_h(h);                     /* отпускаем линию */
     for (int i = 0; i < 8; i++) {
-        i2c_delay(h);
-        scl_h(h); i2c_delay(h);
+        i2c_delay_us(h);
+        scl_h(h); i2c_delay_us(h);
         b = (uint8_t)((b << 1) | (sda_r(h) ? 1 : 0));
-        scl_l(h); i2c_delay(h);
+        scl_l(h); i2c_delay_us(h);
     }
     if (ack) sda_l(h); else sda_h(h);
-    i2c_delay(h);
-    scl_h(h); i2c_delay(h);
-    scl_l(h); i2c_delay(h);
+    i2c_delay_us(h);
+    scl_h(h); i2c_delay_us(h);
+    scl_l(h); i2c_delay_us(h);
     sda_h(h);
     return b;
 }
