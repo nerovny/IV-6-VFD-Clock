@@ -1,4 +1,5 @@
 # ИВ-6 VFD Digital Clock
+![board](hardware/assembly.jpg)
 + _board: revision 1.0.0_
 + _firmware: version 0.1 Alpha_
 ## Overview
