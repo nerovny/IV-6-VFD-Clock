@@ -1,7 +1,4 @@
-/*
-*   @file   clock_pins.cpp
-*   @brief  Pins definitions and inits file
-*/
+//Pins definitions and inits file
 
 #include "stm32f1xx_hal.h"
 #include "stm32f1xx_hal_gpio.h"

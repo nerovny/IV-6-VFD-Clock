@@ -1,7 +1,4 @@
-/*
-*   @file   clock_bcd.h
-*   @brief  BCD handling definitions and functions header file
-*/
+//BCD handling definitions and functions header file
 
 #include "stm32f1xx_hal.h"
 #include "stm32f1xx_hal_gpio.h"

@@ -1,3 +1,9 @@
+/********************************************************************************
+  * @file     STM32 Software I2C driver
+  * @author   A. Nerovny
+  * @brief    This library realises the basic software i2c protocol
+  *******************************************************************************/
+
 #include "stm32f1xx_hal.h"
 #include <stdint.h>
 #include <stddef.h>

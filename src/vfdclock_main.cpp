@@ -1,10 +1,8 @@
 /********************************************************************************
   * @file     VFD Clock
   * @author   A. Nerovny
-  * @brief    Under construction
+  * @brief    The main
   *******************************************************************************/
-// TODO: 	LM2733YMFX/NOPB - 40В
-// 			LMR64010XMF - 40v
 
 #include "stm32f1xx_hal.h"
 #include "stm32f1xx_hal_gpio.h"
@@ -20,10 +18,15 @@
 #include "pcf8563.h"
 #include "stm32_sw_i2c.h"
 
+// Time and date storage variables
 struct tm rtc_stored;
 struct tm rtc_current;
 pcf8563_t pcf;
 
+
+//
+// The main device states
+//
 typedef enum {
 	CLOCK_STATE_NORMAL, //Default
 	CLOCK_STATE_ENCODER_TEST,
@@ -32,18 +35,18 @@ typedef enum {
 	CLOCK_STATE_SET_SECOND 
 } Clock_State_t;
 
+Clock_State_t STATE = CLOCK_STATE_NORMAL;
+
+
+//
+// Encoder
+//
 typedef enum {
 	BUTTON_IDLE,
 	BUTTON_PRESSED
 } Button_State_t;
 
-Clock_State_t STATE = CLOCK_STATE_NORMAL;
 Button_State_t BUTTON_STATE = BUTTON_IDLE;
-
-uint8_t ClockTestCounter = 0;
-uint8_t ClockSetHour = 0;
-uint8_t ClockSetMinute = 0;
-uint8_t ClockSetSecond = 0;
 
 Encoder_t Encoder = {
 	RE_Count : 0,
@@ -57,14 +60,25 @@ Encoder_t Encoder = {
 	GPIO_PIN_BTN : ENCODER_PIN_BTN
 	};
 
+
+uint8_t ClockTestCounter = 0;
+uint8_t ClockSetHour = 0;
+uint8_t ClockSetMinute = 0;
+uint8_t ClockSetSecond = 0;
+
+
+// Software i2c handler
+// 5us delay = I2C Standard mode 100kbps
 soft_i2c_t i2c1 = {
     .scl_port = SW_I2C_SCL_GPIO_Port, .scl_pin = SW_I2C_SCL_Pin,
     .sda_port = SW_I2C_SCL_GPIO_Port, .sda_pin = SW_I2C_SDA_Pin,
-    .delay    = 5,
+    .delay    = 5, 
 	};
+
 
 void SystemClock_Config(void);
 void _Error_Handler(const char* file, int line);
+
 
 int main(void) {
 	HAL_Init();
@@ -73,9 +87,7 @@ int main(void) {
 	BuzzerInit();
 	DelayUS_Init();
 	HAL_Delay(10);
-
 	Encoder_Init(&Encoder);
-
 	RTCPins_Init();
 
 	//Add pointers to the SW I2C functions
@@ -97,9 +109,7 @@ int main(void) {
 
 	while (1) { // MAIN LOOP
 		BuzzerUpdate();
-
 		switch (STATE) {
-			
 			case CLOCK_STATE_NORMAL: {
 				pcf8563_read(&pcf, &rtc_stored);
 				DigitLEDSet(true);
