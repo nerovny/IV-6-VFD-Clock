@@ -9976,7 +9976,7 @@
 		)
 		(uuid "e55bd08a-8218-4292-bf5d-59646740576e")
 	)
-	(text "5v-30v Power supply"
+	(text "5v-27v Power supply"
 		(exclude_from_sim no)
 		(at 16.002 77.724 0)
 		(effects
@@ -17776,7 +17776,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "30v"
+		(property "Value" "27v"
 			(at 105.664 96.266 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18556,7 +18556,7 @@
 				)
 			)
 		)
-		(property "Value" "330k"
+		(property "Value" "300k"
 			(at 97.79 103.378 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19212,7 +19212,7 @@
 				)
 			)
 		)
-		(property "Value" "+36V"
+		(property "Value" "+27V"
 			(at 364.744 137.16 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20327,7 +20327,7 @@
 				)
 			)
 		)
-		(property "Value" "10k"
+		(property "Value" "12k"
 			(at 135.89 273.05 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21783,7 +21783,7 @@
 				)
 			)
 		)
-		(property "Value" "+36V"
+		(property "Value" "+27V"
 			(at 358.14 19.05 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22180,7 +22180,7 @@
 				)
 			)
 		)
-		(property "Value" "+36V"
+		(property "Value" "+27V"
 			(at 358.14 234.95 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23197,7 +23197,7 @@
 				)
 			)
 		)
-		(property "Value" "18k"
+		(property "Value" "1k"
 			(at 132.08 269.24 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24583,7 +24583,7 @@
 				)
 			)
 		)
-		(property "Value" "+36V"
+		(property "Value" "+27V"
 			(at 113.03 101.6 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -27721,7 +27721,7 @@
 				)
 			)
 		)
-		(property "Value" "+36V"
+		(property "Value" "+27V"
 			(at 358.14 191.77 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28124,7 +28124,7 @@
 				)
 			)
 		)
-		(property "Value" "+36V"
+		(property "Value" "+27V"
 			(at 364.744 52.07 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -29759,7 +29759,7 @@
 				)
 			)
 		)
-		(property "Value" "MBR0530"
+		(property "Value" "SBR3U30P1"
 			(at 98.1075 92.71 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30154,7 +30154,7 @@
 				)
 			)
 		)
-		(property "Value" "+36V"
+		(property "Value" "+27V"
 			(at 364.744 267.97 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30231,7 +30231,7 @@
 				)
 			)
 		)
-		(property "Value" "+36V"
+		(property "Value" "+27V"
 			(at 364.744 180.34 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -32686,7 +32686,7 @@
 				)
 			)
 		)
-		(property "Value" "+36V"
+		(property "Value" "+27V"
 			(at 358.14 104.14 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -32841,7 +32841,7 @@
 				)
 			)
 		)
-		(property "Value" "13,3k"
+		(property "Value" "15k"
 			(at 89.662 113.792 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -33003,7 +33003,7 @@
 				)
 			)
 		)
-		(property "Value" "+36V"
+		(property "Value" "+27V"
 			(at 364.744 93.98 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -34247,7 +34247,7 @@
 				)
 			)
 		)
-		(property "Value" "+36V"
+		(property "Value" "+27V"
 			(at 358.14 60.96 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -34324,7 +34324,7 @@
 				)
 			)
 		)
-		(property "Value" "+36V"
+		(property "Value" "+27V"
 			(at 358.14 147.32 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -35200,7 +35200,7 @@
 				)
 			)
 		)
-		(property "Value" "1k8"
+		(property "Value" "3k3"
 			(at 110.49 161.29 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -36683,7 +36683,7 @@
 				)
 			)
 		)
-		(property "Value" "+36V"
+		(property "Value" "+27V"
 			(at 364.744 224.79 90)
 			(show_name no)
 			(do_not_autoplace no)
