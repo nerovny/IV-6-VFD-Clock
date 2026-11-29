@@ -1,7 +1,7 @@
 # ИВ-6 VFD Digital Clock
 ![board](hardware/assembly.jpg)
-+ _board: revision 1.0.0_
-+ _firmware: version 0.1 Alpha_
++ _board: revision 1_
++ _firmware: version 1.0.0_
 ## Overview
 This is a basic 6-digit, 7-segment clock based on Soviet ИВ-6 vacuum fluorescent tubes, powered by a widely accessible STM32F103CBT6 microcontroller. 
 
@@ -9,7 +9,7 @@ This is a basic 6-digit, 7-segment clock based on Soviet ИВ-6 vacuum fluoresce
 + No WiFi
 + USB-C powered
 
-The core concept involves using a single 5V (USB-C) power source and converting the voltage to the 3.3V, 1.2V, and 30–35V levels required to operate the VFD tubes, microcontroller, and logic ICs. 
+The core concept involves using a single 5V (USB-C) power source and converting the voltage to the 3.3V, 1.2V, and 27V levels required to operate the VFD tubes, microcontroller, and logic ICs. 
 These circuits can be seen around the location of the rotary encoder on the right side of the board.
 
 ![main_view](hardware/VFD_IV6_front.png)
