@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "12:" in seven-segment style on a dark tube-glass background -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <path android:fillColor="#101820" android:pathData="M8,0h32a8,8 0 0 1 8,8v32a8,8 0 0 1 -8,8h-32a8,8 0 0 1 -8,-8v-32a8,8 0 0 1 8,-8z" />
+    <path android:fillColor="#5FF5E0" android:pathData="M14,12h3v11h-3zM14,25h3v11h-3z" />
+    <path android:fillColor="#5FF5E0" android:pathData="M22,12h11v3h-11zM30,15h3v8h-3zM22,22.5h11v3h-11zM22,25h3v8h-3zM22,33h11v3h-11z" />
+    <path android:fillColor="#5FF5E0" android:pathData="M38,17h3v3h-3zM38,28h3v3h-3z" />
+</vector>

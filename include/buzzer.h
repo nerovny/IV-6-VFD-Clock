@@ -1,20 +1,13 @@
-// Buzzer handling defs
+// Non-blocking buzzer on a LEDC channel
+#pragma once
+#include <Arduino.h>
 
-#include "stm32f1xx_hal.h"
-#include "stm32f1xx_hal_tim.h"
-#include <stdbool.h>
+namespace Buzzer {
 
-typedef enum {
-	BUZZER_STATE_IDLE		= 0x00U,
-	BUZZER_STATE_ACTIVE		= 0x01U
-} BUZZER_StateTypeDef;
+void begin();
+void beep(uint32_t frequency, uint32_t durationMs);
+void startAlarm();   // repeating "beep-beep-beep-beep ... pause" until stop()
+void stop();
+void update();       // call it from the main loop
 
-void BuzzerInit(void);
-void BuzzerStart(uint32_t frequency, uint32_t duty);
-void BuzzerStartDuration(uint32_t frequency, uint32_t duty, uint32_t duration);
-void BuzzerStop(void);
-void BuzzerUpdate(void);
-
-bool isBuzzerActive(void);
-
-void MX_TIM1_Init(void);
+}  // namespace Buzzer
